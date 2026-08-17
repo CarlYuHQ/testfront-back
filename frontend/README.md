@@ -1,7 +1,9 @@
-前端只提供静态页。默认端口 8786。
+前端是 Express：静态页 + 把 `/api` 反代到后端。必须先 `npm install`。
 
 ```text
-run python3 -m http.server 8786 as web
+cp config.env.example config.env   # 已有可跳过
+npm install
+run npm start as web
 ```
 
-页面会请求 `http://当前主机:8787/api/pages`。请先启动 `backend/server.py`。
+`config.env` 里 `API_ORIGIN` 指向后端，默认 `http://127.0.0.1:8787`。改端口就改 `PORT`。

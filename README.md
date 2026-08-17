@@ -1,22 +1,23 @@
 # 课程站点内容清单
 
-前后端分离的小例子。前端页面自己不会存数据，必须先启动后端 API，再启动前端静态页。
+前后端分离，**都要先装依赖再启动**。前端不直接打后端端口，而是把 `/api` 反代过去；后端没开时，页面会提示连不上。
 
-| 服务 | 目录 | 端口 | 作用 |
-|---|---|---|---|
-| 后端 API | `backend/` | **8787** | 提供 `/api/health`、`/api/pages` |
-| 前端页面 | `frontend/` | **8786** | 展示清单，向后端增删页面 |
+| 服务 | 目录 | 依赖 | 端口 | 启动 |
+|---|---|---|---|---|
+| 后端 API | `backend/` | `pip install -r requirements.txt` | **8787** | `python3 server.py` |
+| 前端页面 | `frontend/` | `npm install` | **8786** | `npm start` |
 
-前端用当前主机名拼接 `http://主机:8787`。后端没开时，页面顶部会显示「连不上后端」。
-
-## 在知构开发舱里启动
+## 在知构开发舱
 
 ```text
 git clone git@github.com:CarlYuHQ/testfront-back.git
 cd testfront-back/backend
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 run python3 server.py as api
 cd ../frontend
-run python3 -m http.server 8786 as web
+cp config.env.example config.env
+npm install
+run npm start as web
 ```
 
 查看：
@@ -27,21 +28,17 @@ app logs api
 app logs web
 ```
 
-浏览器打开：
+浏览器：
 
-- 前端：`http://主机:8786/`
-- 后端健康检查：`http://主机:8787/api/health`
+- 前端 `http://主机:8786/`
+- 后端 `http://主机:8787/api/health`
 
-停掉：
+停掉：`app stop web` 然后 `app stop api`。
 
-```text
-app stop web
-app stop api
-```
-
-## 本机直接跑
+## 本机
 
 ```bash
+python3 -m pip install -r backend/requirements.txt
 python3 backend/server.py
-python3 -m http.server 8786 --directory frontend --bind 0.0.0.0
+cd frontend && cp config.env.example config.env && npm install && npm start
 ```

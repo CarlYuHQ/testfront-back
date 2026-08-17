@@ -1,6 +1,3 @@
-const API_PORT = 8787;
-const apiBase = `${location.protocol}//${location.hostname}:${API_PORT}`;
-
 const statusEl = document.querySelector("#status");
 const listEl = document.querySelector("#list");
 const countEl = document.querySelector("#count");
@@ -13,7 +10,7 @@ function setStatus(kind, text) {
 }
 
 async function request(path, options) {
-  const response = await fetch(`${apiBase}${path}`, {
+  const response = await fetch(path, {
     headers: { "Content-Type": "application/json", ...(options?.headers || {}) },
     ...options,
   });
@@ -38,15 +35,19 @@ function renderPages(pages) {
 
 async function load() {
   try {
+    const config = await request("/config.json");
     const health = await request("/api/health");
-    setStatus("ok", `已连接到后端 ${apiBase} · ${health.service} · ${health.pages} 条页面`);
+    setStatus(
+      "ok",
+      `前端 :${config.port} 已把 /api 反代到 ${config.apiOrigin} · ${health.service} · ${health.pages} 条页面`,
+    );
     const payload = await request("/api/pages");
     renderPages(payload.pages || []);
     form.querySelector("button").disabled = false;
   } catch (error) {
     setStatus(
       "bad",
-      `连不上后端 ${apiBase}。请先在开发舱启动：cd backend 然后 run python3 server.py as api`,
+      `前端在，但后端 API 没通。请先：cd backend && pip install -r requirements.txt && run python3 server.py as api`,
     );
     listEl.innerHTML = `<li class="muted">${error.message}</li>`;
     form.querySelector("button").disabled = true;
@@ -60,7 +61,7 @@ form.addEventListener("submit", async (event) => {
   try {
     await request("/api/pages", { method: "POST", body: JSON.stringify(body) });
     form.reset();
-    noteEl.textContent = "已写入后端内存，刷新列表成功。";
+    noteEl.textContent = "已写入后端，列表已刷新。";
     await load();
   } catch (error) {
     noteEl.textContent = error.message;
