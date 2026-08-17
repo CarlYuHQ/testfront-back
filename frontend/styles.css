@@ -1,0 +1,68 @@
+:root {
+  --ink: #2c2926;
+  --muted: #7a736c;
+  --line: #e4dfd7;
+  --surface: #fffdfa;
+  --canvas: #efeae3;
+  --accent: #bd5a32;
+  --ok: #1a8f63;
+  --bad: #b42318;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 15px/1.6 "PingFang SC", "Noto Sans SC", sans-serif;
+}
+main { width: min(720px, calc(100% - 32px)); margin: 36px auto 64px; }
+.kicker { margin: 0; color: var(--accent); font-size: 12px; font-weight: 700; }
+h1 { margin: 6px 0 8px; font-size: 28px; letter-spacing: -0.03em; }
+.lead { margin: 0 0 18px; color: var(--muted); }
+.status {
+  margin-bottom: 16px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+.status.is-wait { background: #f3eee6; color: var(--muted); }
+.status.is-ok { background: #e7f6ef; color: var(--ok); }
+.status.is-bad { background: #fdecea; color: var(--bad); }
+.panel {
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 16px 18px;
+}
+.panel > header { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.panel strong { font-size: 14px; }
+.panel small, .muted { color: var(--muted); font-size: 12px; }
+#list { list-style: none; margin: 0; padding: 0; }
+#list li { display: grid; grid-template-columns: 1fr auto; gap: 8px; border-top: 1px solid var(--line); padding: 10px 0; }
+#list li:first-child { border-top: 0; padding-top: 0; }
+#list b { display: block; }
+#list em { color: var(--muted); font-style: normal; font-size: 12px; }
+#list code { color: var(--accent); font-size: 12px; }
+form { display: grid; gap: 10px; }
+label { display: flex; flex-direction: column; gap: 5px; color: var(--muted); font-size: 12px; }
+input {
+  height: 36px;
+  border: 1px solid #d8d2c8;
+  border-radius: 8px;
+  padding: 0 10px;
+  color: var(--ink);
+  font: inherit;
+}
+button {
+  width: max-content;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 0 14px;
+  font: 650 13px inherit;
+  cursor: pointer;
+}
+button:disabled { opacity: .45; cursor: not-allowed; }
