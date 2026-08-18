@@ -1,9 +1,10 @@
-前端是 Express：静态页 + 把 `/api` 反代到后端。必须先 `npm install`。
+前端是 Express：静态页 + 把 `/api` 反代到后端。必须先 `npm install`。端口自己指定，没有默认值。
 
 ```text
-cp config.env.example config.env   # 已有可跳过
 npm install
-run npm start as web
+run node server.js --port 8100 --api 8101 as web
 ```
 
-`config.env` 里 `API_ORIGIN` 指向后端，默认 `http://127.0.0.1:8787`。改端口就改 `PORT`。
+`--port` 是页面端口，`--api` 是后端端口（或完整 URL）。两个都要写。
+
+也可以 `npm start -- --port 8100 --api 8101`。可选的 `config.env` 写法见 `config.env.example`，命令行优先。

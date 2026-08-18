@@ -47,7 +47,7 @@ async function load() {
   } catch (error) {
     setStatus(
       "bad",
-      `前端在，但后端 API 没通。请先：cd backend && pip install -r requirements.txt && run python3 server.py as api`,
+      `前端在，但后端 API 没通。请先：cd backend && pip install -r requirements.txt && run python3 server.py <后端端口> as api`,
     );
     listEl.innerHTML = `<li class="muted">${error.message}</li>`;
     form.querySelector("button").disabled = true;

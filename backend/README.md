@@ -1,8 +1,8 @@
-后端是 Flask，必须先安装依赖。
+后端是 Flask，必须先安装依赖。端口自己指定，没有默认值。
 
 ```text
 pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-run python3 server.py as api
+run python3 server.py 8101 as api
 ```
 
-默认 `0.0.0.0:8787`。可用环境变量改端口：`PORT=9001 python3 server.py`。
+`8101` 可换成 `ports` 里任意空闲端口。也支持 `python3 server.py --port 8101`。
